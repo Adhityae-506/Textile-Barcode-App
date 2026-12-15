@@ -116,6 +116,19 @@ DATABASE_URL=postgresql://username:password@host:5432/database_name
 
 Use a PostgreSQL connection string for your database. Keep the secret key and database credentials private; do not commit the `.env` file.
 
+Before starting locally, note that the committed Django settings are configured for the deployed frontend/backend domains. For local development, adjust `backend/barcode_management/settings.py` (or use a separate development settings module) to allow the local frontend and backend:
+
+```python
+DEBUG = True
+ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+```
+
+Use these development values only for local work. Keep `DEBUG = False` and configure the actual deployed domains in production.
+
 ### 4. Apply database migrations
 
 From the `backend/` directory:
